@@ -1,18 +1,14 @@
-<div class="profile-section">
-    <h2 style="margin:0;padding:0;">Teaching</h2>
-    <div class="h-justified-flex" style="margin: 8px 0;">
-            <h4 style="margin:0;padding: 0;">Louisiana State University</h4>
-            <i>Since 2022</i>
+<div class="profile-section" id="teaching">
+    <h2 class="section-title">Teaching</h2>
+    <div class="entry-header" style="margin-bottom: 14px;">
+        <h4 class="entry-title">Louisiana State University</h4>
+        <span class="entry-date">Since 2022</span>
     </div>
-    <ul class="no-style-ul overview-ul">
+    <ul class="no-style-ul entry-list">
         {% for item in site.data.teaching %}
-            <li style="margin-bottom:16px;">
-                    <div class="h-justified-flex">
-                        <p style="margin:0; padding: 0;">{{item.position}} <i>{{item.impact}}</i></p>
-                    </div>
-                    <div>
-                        <i>{{item.description}}</i>
-                    </div>
+            <li class="entry">
+                <p class="entry-position">{{item.position}} <i class="entry-impact">{{item.impact}}</i></p>
+                <p class="entry-desc">{{item.description}}</p>
             </li>
         {% endfor %}
     </ul>

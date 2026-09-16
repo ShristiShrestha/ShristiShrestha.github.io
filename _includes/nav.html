@@ -1,0 +1,218 @@
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="site-nav-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
+
+    <nav class="site-nav-links" id="site-nav-links">
+      <a href="{{ site.baseurl }}/#about" data-section="about">About</a>
+      <a href="{{ site.baseurl }}/#publications" data-section="publications">Publications</a>
+      <a href="{{ site.baseurl }}/#education" data-section="education">Education</a>
+      <a href="{{ site.baseurl }}/#teaching" data-section="teaching">Teaching</a>
+      <a href="{{ site.baseurl }}/#skills" data-section="skills">Skills</a>
+      <a class="site-nav-resume" href="{{ site.baseurl }}/public/ShristiShrestha.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </nav>
+
+    <div class="site-nav-actions">
+      <button class="site-nav-theme-btn" id="site-nav-theme-btn" type="button" aria-label="Theme and color settings" aria-expanded="false" aria-controls="theme-panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+
+      <div class="theme-panel" id="theme-panel">
+        <p class="theme-panel-label">Theme</p>
+        <div class="theme-mode-group" id="theme-mode-group">
+          <button type="button" class="theme-mode-btn" data-theme-mode="light">Light</button>
+          <button type="button" class="theme-mode-btn" data-theme-mode="dark">Dark</button>
+          <button type="button" class="theme-mode-btn" data-theme-mode="system">System</button>
+        </div>
+
+        <p class="theme-panel-label">Color</p>
+        <div class="theme-color-row" id="theme-color-row">
+          <button type="button" class="theme-color-swatch" data-accent="indigo" style="background:#4f46e5" aria-label="Indigo"></button>
+          <button type="button" class="theme-color-swatch" data-accent="blue" style="background:#2563eb" aria-label="Blue"></button>
+          <button type="button" class="theme-color-swatch" data-accent="teal" style="background:#0d9488" aria-label="Teal"></button>
+          <button type="button" class="theme-color-swatch" data-accent="rose" style="background:#e11d48" aria-label="Rose"></button>
+          <button type="button" class="theme-color-swatch" data-accent="amber" style="background:#d97706" aria-label="Amber"></button>
+          <button type="button" class="theme-color-swatch" data-accent="violet" style="background:#7c3aed" aria-label="Violet"></button>
+          <button type="button" class="theme-color-swatch" data-accent="white" style="background:#ffffff" aria-label="White" data-dark-only="true" hidden></button>
+        </div>
+      </div>
+
+      <button class="site-nav-toggle" id="site-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  (function () {
+    var THEME_KEY = 'theme';
+    var ACCENT_KEY = 'accent';
+    var ACCENTS = {
+      indigo: { hex: '#4f46e5', contrast: '#ffffff' },
+      blue: { hex: '#2563eb', contrast: '#ffffff' },
+      teal: { hex: '#0d9488', contrast: '#ffffff' },
+      rose: { hex: '#e11d48', contrast: '#ffffff' },
+      amber: { hex: '#d97706', contrast: '#ffffff' },
+      violet: { hex: '#7c3aed', contrast: '#ffffff' },
+      white: { hex: '#ffffff', contrast: '#17171a' }
+    };
+
+    var navToggle = document.getElementById('site-nav-toggle');
+    var navLinksEl = document.getElementById('site-nav-links');
+    var themeBtn = document.getElementById('site-nav-theme-btn');
+    var themePanel = document.getElementById('theme-panel');
+    var modeGroup = document.getElementById('theme-mode-group');
+    var colorRow = document.getElementById('theme-color-row');
+
+    function closeNavMenu() {
+      if (!navToggle || !navLinksEl) return;
+      navLinksEl.classList.remove('is-open');
+      navToggle.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function closeThemePanel() {
+      if (!themeBtn || !themePanel) return;
+      themePanel.classList.remove('is-open');
+      themeBtn.classList.remove('is-open');
+      themeBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // Mobile nav toggle
+    if (navToggle && navLinksEl) {
+      navToggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeThemePanel();
+        var isOpen = navLinksEl.classList.toggle('is-open');
+        navToggle.classList.toggle('is-open', isOpen);
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      var navLinkEls = navLinksEl.querySelectorAll('a');
+      for (var i = 0; i < navLinkEls.length; i++) {
+        navLinkEls[i].addEventListener('click', closeNavMenu);
+      }
+    }
+
+    // Theme / accent color panel
+    function getTheme() {
+      try { return localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { return 'system'; }
+    }
+    function getAccent() {
+      try { return localStorage.getItem(ACCENT_KEY) || 'indigo'; } catch (e) { return 'indigo'; }
+    }
+    function isEffectivelyDark() {
+      var mode = getTheme();
+      if (mode === 'dark') return true;
+      if (mode === 'light') return false;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function updateWhiteSwatchAvailability() {
+      var whiteBtn = colorRow && colorRow.querySelector('[data-accent="white"]');
+      if (!whiteBtn) return;
+      var dark = isEffectivelyDark();
+      whiteBtn.hidden = !dark;
+      if (!dark && getAccent() === 'white') {
+        setAccent('indigo');
+      }
+    }
+    function syncModeButtons() {
+      if (!modeGroup) return;
+      var current = getTheme();
+      var btns = modeGroup.querySelectorAll('.theme-mode-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', btns[i].getAttribute('data-theme-mode') === current);
+      }
+    }
+    function syncColorButtons() {
+      if (!colorRow) return;
+      var current = getAccent();
+      var btns = colorRow.querySelectorAll('.theme-color-swatch');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('is-active', btns[i].getAttribute('data-accent') === current);
+      }
+    }
+    function setTheme(mode) {
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+      if (mode === 'light' || mode === 'dark') {
+        document.documentElement.setAttribute('data-theme', mode);
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      syncModeButtons();
+      updateWhiteSwatchAvailability();
+    }
+    function setAccent(key) {
+      if (!ACCENTS[key]) return;
+      try { localStorage.setItem(ACCENT_KEY, key); } catch (e) {}
+      document.documentElement.style.setProperty('--accent', ACCENTS[key].hex);
+      document.documentElement.style.setProperty('--accent-contrast', ACCENTS[key].contrast);
+      syncColorButtons();
+    }
+
+    syncModeButtons();
+    syncColorButtons();
+    updateWhiteSwatchAvailability();
+
+    if (window.matchMedia) {
+      var darkMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSystemThemeChange = function () {
+        if (getTheme() === 'system') updateWhiteSwatchAvailability();
+      };
+      if (darkMediaQuery.addEventListener) {
+        darkMediaQuery.addEventListener('change', onSystemThemeChange);
+      } else if (darkMediaQuery.addListener) {
+        darkMediaQuery.addListener(onSystemThemeChange);
+      }
+    }
+
+    if (modeGroup) {
+      modeGroup.addEventListener('click', function (e) {
+        var btn = e.target.closest('.theme-mode-btn');
+        if (!btn) return;
+        setTheme(btn.getAttribute('data-theme-mode'));
+      });
+    }
+    if (colorRow) {
+      colorRow.addEventListener('click', function (e) {
+        var btn = e.target.closest('.theme-color-swatch');
+        if (!btn) return;
+        setAccent(btn.getAttribute('data-accent'));
+      });
+    }
+    if (themeBtn && themePanel) {
+      themeBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeNavMenu();
+        var isOpen = themePanel.classList.toggle('is-open');
+        themeBtn.classList.toggle('is-open', isOpen);
+        themeBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (!themePanel.contains(e.target) && e.target !== themeBtn) {
+          closeThemePanel();
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeThemePanel();
+      });
+    }
+
+    // Scrollspy: highlight the active nav link for the section in view
+    var sections = document.querySelectorAll('.profile-section[id]');
+    if (sections.length && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var id = entry.target.getAttribute('id');
+          var linkEl = document.querySelector('.site-nav-links a[data-section="' + id + '"]');
+          if (!linkEl) return;
+          linkEl.classList.toggle('is-active', entry.isIntersecting);
+        });
+      }, { rootMargin: '-72px 0px -70% 0px', threshold: 0 });
+
+      sections.forEach(function (s) { observer.observe(s); });
+    }
+  })();
+</script>

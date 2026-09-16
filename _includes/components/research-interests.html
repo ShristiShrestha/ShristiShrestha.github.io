@@ -1,8 +1,8 @@
-<div class="profile-section">
-    <h2 style="margin:0;padding:0;margin-bottom:12px;">Research Interests</h2>
-    <p>
+<div class="profile-section" id="research-interests">
+    <h2 class="section-title">Research Interests</h2>
+    <div class="chip-group">
         {% for item in site.data.interests.research %}
-            {{item}} {% unless forloop.last %} | {% endunless %}
+            <span class="chip">{{item}}</span>
         {% endfor %}
-    </p>
+    </div>
 </div>

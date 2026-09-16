@@ -1,7 +1,26 @@
 [
     {
+        "title": "From Policy to Practice: An Investigation of the Apple App Store Account Deletion Requirements",
+        "url": "https://ieeexplore.ieee.org/abstract/document/11684932",
+        "github": "",
+        "demo": "",
+        "blog": "",
+        "authors": ["S. Shrestha", " and A. Mahmoud, "],
+        "venue": "",
+        "venue_bold": "IEEE Software",
+        "year": "2026",
+        "problem": "",
+        "solution": "",
+        "data": "",
+        "results": "",
+        "tags": ["Mobile UI/UX Study", "Developer study", "Platform Policy Analysis"]
+    },
+    {
         "title": "Leveraging GPT-4o to Evaluate the Usability and Accessibility of Flutter App Interfaces",
         "url": "https://dl.acm.org/doi/pdf/10.1145/3821215",
+        "github": "",
+        "demo": "",
+        "blog": "",
         "authors": ["S. Shrestha", " and A. Mahmoud, "],
         "venue": "ACM Transactions on Software Engineering and Methodology",
         "venue_bold": "(TOSEM)",
@@ -15,6 +34,9 @@
     {
         "title": "Automatic Summarization of Mobile Application Reviews using Chain of Density Prompting",
         "url": "https://arxiv.org/pdf/2506.14192",
+        "github": "",
+        "demo": "",
+        "blog": "",
         "authors": ["S. Shrestha", " and A. Mahmoud, "],
         "venue": "Automated Software Engineering Journal",
         "venue_bold": "(ASEJ)",
@@ -28,6 +50,9 @@
     {
         "title": "No Country for Indie Developers: A Study of Google Play's Closed Testing Requirements for New Personal Developer Accounts",
         "url": "https://dl.acm.org/doi/pdf/10.1145/3736578",
+        "github": "",
+        "demo": "",
+        "blog": "",
         "authors": ["G. Shrestha, ", "S. Shrestha,", " and A. Mahmoud, "],
         "venue": "ACM Transactions on Software Engineering and Methodology",
         "venue_bold": "(ACM TOSEM)",
@@ -41,6 +66,9 @@
     {
         "title": "Generating Rate Features for Mobile Applications",
         "url": "https://dl.acm.org/doi/pdf/10.1145/3647632.3647986",
+        "github": "",
+        "demo": "",
+        "blog": "",
         "authors": ["S. Shrestha", " and A. Mahmoud, "],
         "venue": "Proceedings of the IEEE/ACM International Conference on Mobile Software Engineering and Systems",
         "venue_bold": "(ICSE MobileSoft)",

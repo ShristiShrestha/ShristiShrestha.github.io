@@ -45,27 +45,28 @@ html,
 body {
   margin: 0;
   padding: 0;
-  overflow:hidden;
 }
 
 html {
-  font-family: "Lato", sans-serif, "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  scroll-behavior: smooth;
 }
 
 
 body {
-  color: #515151;
-  background-color: #fff;
+  color: var(--text-secondary);
+  background-color: var(--bg);
   -webkit-text-size-adjust: 100%;
       -ms-text-size-adjust: 100%;
 }
 
 /* No `:visited` state is required by default (browsers will use `a`) */
 a {
-  color: #268bd2;
+  color: var(--accent);
   text-decoration: none;
+  transition: color .15s ease;
 }
 a strong {
   color: inherit;
@@ -73,16 +74,19 @@ a strong {
 /* `:focus` is linked to `:hover` for basic accessibility */
 a:hover,
 a:focus {
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
   margin-bottom: .5rem;
-  font-weight: bold;
+  font-family: var(--font-heading);
+  font-weight: 700;
   line-height: 1.25;
-  color: #313131;
+  color: var(--text);
   text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
 }
 h1 {
   font-size: 2rem;
@@ -108,13 +112,13 @@ h6{
 /* Body text */
 p {
   margin-top: 0;
-  text-align: justify;
-  color: black;
+  text-align: left;
+  color: var(--text-secondary);
   margin-bottom: 1rem;
 }
 
 strong {
-  color: #303030;
+  color: var(--text);
 }
 
 
@@ -136,8 +140,7 @@ hr {
   position: relative;
   margin: 1.5rem 0;
   border: 0;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #fff;
+  border-top: 1px solid var(--border);
 }
 
 abbr {
@@ -154,13 +157,13 @@ abbr[title] {
 /* Code */
 code,
 pre {
-  font-family: Menlo, Monaco, "Courier New", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Courier New", monospace;
 }
 code {
   padding: .25em .5em;
-  color: #bf616a;
-  background-color: #f9f9f9;
-  border-radius: 3px;
+  color: #c0255c;
+  background-color: var(--surface-alt);
+  border-radius: var(--radius-sm);
 }
 pre {
   display: block;
@@ -172,7 +175,8 @@ pre {
   white-space: pre-wrap;
   word-break: break-all;
   word-wrap: break-word;
-  background-color: #f9f9f9;
+  background-color: var(--surface-alt);
+  border-radius: var(--radius-sm);
 }
 pre code {
   padding: 0;
@@ -215,8 +219,8 @@ pre code {
 blockquote {
   padding: .5rem 1rem;
   margin: .8rem 0;
-  color: #7a7a7a;
-  border-left: .25rem solid #e5e5e5;
+  color: var(--text-muted);
+  border-left: .25rem solid var(--border);
 }
 blockquote p:last-child {
   margin-bottom: 0;
@@ -239,17 +243,17 @@ img {
 table {
   margin-bottom: 1rem;
   width: 100%;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
   border-collapse: collapse;
 }
 td,
 th {
   padding: .25rem .5rem;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--border);
 }
 tbody tr:nth-child(odd) td,
 tbody tr:nth-child(odd) th {
-  background-color: #f9f9f9;
+  background-color: var(--surface-alt);
 }
 
 
@@ -274,9 +278,9 @@ tbody tr:nth-child(odd) th {
 .message {
   margin-bottom: 1rem;
   padding: 1rem;
-  color: #717171;
-  background-color: #f9f9f9;
-  border-radius: 12px;
+  color: var(--text-secondary);
+  background-color: var(--surface-alt);
+  border-radius: var(--radius-md);
 }
 
 
@@ -287,21 +291,18 @@ tbody tr:nth-child(odd) th {
  */
 
 .container {
-  margin: 16px auto;
+  margin: 28px auto;
   width: calc(100vw - 120px);
-  /* max-width: 38rem;
-  padding-left:  1rem;
-  padding-right: 1rem;
-  margin-left:  auto;
-  margin-right: auto; */
+  max-width: 1200px;
 }
 
 @media(max-width:768px){
   .container{
     width: 100%;
-    padding: 0 24px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
-  
+
 }
 
 

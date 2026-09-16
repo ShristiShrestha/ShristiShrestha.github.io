@@ -63,35 +63,3 @@
 .css .o,
 .css .o + .nt,
 .css .nt + .nt { color: #999; }
-
-.svg-inline--fa-cover{
-    border-radius: 50%;
-    background: white;
-    width: 40px;
-    /* height: 35px; */
-    display: flex;
-    align-items: center;
-    vertical-align: middle;
-    flex-direction: column;
-    justify-content: end;
-    padding: 6px;
-}
-
-.svg-inline--fa-cover img{
-    margin: 0 !important;
-}
-
-.svg-inline--fa-cover:hover{
-    background: #268bd2;
-    color: white;
-}
-
-.svg-inline--fa-cover:hover svg{
-    color: #268bd2;
-    /* background: #268bd2; */
-}
-
-.svg-inline--fa{
-    width: 20px;
-    color: #6c757d;
-}

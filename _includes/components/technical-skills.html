@@ -1,10 +1,10 @@
-<div class="profile-section">
-    <h2 style="margin:0;padding:0;margin-bottom:12px;">Technical Skills</h2>
-    <ul class="no-style-ul overview-ul" style="margin-bottom: 8px;">
+<div class="profile-section" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <ul class="no-style-ul skills-list">
         {% for item in site.data.technical_skills %}
-            <li class="h-start-flex" style="column-gap: 6px; row-gap: 4px; color:black;">
-                    <p style="color:gray;">{{item.title}}: </p>
-                    <p>{{item.values}}</p>
+            <li class="skill-row">
+                <span class="skill-label">{{item.title}}</span>
+                <p class="skill-values">{{item.values}}</p>
             </li>
         {% endfor %}
     </ul>
