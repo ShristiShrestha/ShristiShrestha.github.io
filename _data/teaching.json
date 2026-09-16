@@ -2,11 +2,11 @@
     {
         "position": "Programming Lab Assistant",
         "impact": "(3 hr, 30 students)",
-        "description": "Supervised first-year undergraduate computer science students in their lab assignments for the “Introduction to the Java programming language” course."
+        "description": "Supervised first-year undergraduate computer science students in their lab assignments for the ''Introduction to the Java programming language'' course, helping students work through programming and debugging."
     },
     {
         "position": "Graduate Teaching Assistant",
         "impact": "(3 hr, 100+ students)",
-        "description": "Offer assistance in grading midterm and final exams for two courses: “Software Systems Design” and “Programming Language.”"
+        "description": "Assisted with grading midterm and final exams for ''Software Systems Design'' and ''Programming Language.'' Designed a full project-assignment module covering product strategy documentation, Figma-based UI/UX design, and code/testing evaluation (GitHub activity, commit history, automated tests); coordinated student project groups, proctored exams, and led a session on Git/GitHub workflows."
     }
 ]

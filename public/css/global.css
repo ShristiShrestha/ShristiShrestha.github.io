@@ -109,7 +109,7 @@
     padding: 0 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     column-gap: 16px;
 }
 
@@ -497,9 +497,10 @@
     padding: 16px 18px;
     background-color: var(--surface-alt);
     border-left: 3px solid var(--border-strong);
-    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
     color: var(--text);
     line-height: 1.65;
+    font-size: 1.1rem;
 }
 
 .about-me-quote a{
@@ -699,8 +700,11 @@
 
 .pub-summary-body{
     margin-top: 10px;
-    padding-left: 14px;
-    border-left: 2px solid var(--border);
+    padding: 16px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
     row-gap: 12px;

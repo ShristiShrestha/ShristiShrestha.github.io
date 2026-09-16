@@ -1,7 +1,11 @@
 [
     {
         "title": "Programming Languages",
-        "values": "Python, Java, Kotlin, JavaScript (JS), SQL, C/C++, Dart"
+        "values": "Python, Java, Kotlin, JavaScript (JS), Dart"
+    },
+     {
+        "title": "AI / LLM Tooling",
+        "values": "Batch Tasks, Function/tool calling, Embeddings & Vector Search"
     },
      {
         "title": "Frameworks & Tools",
@@ -9,7 +13,7 @@
     },
      {
         "title": "Cloud Technologies",
-        "values": "Firebase (Auth, Functions, FireStore, NextJS integration), AWS"
+        "values": "Firebase (Auth, Functions, FireStore, NextJS integration), Google Cloud Run, AWS"
     },
      {
         "title": "Database",
