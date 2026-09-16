@@ -1,0 +1,26 @@
+[
+    {
+        "company": "Sireto Technology",
+        "duration": "2019 - 2022",
+        "position": "Full-Stack Software Developer",
+        "impact": "(full-time)",
+        "highlights": [
+            "NFT e-commerce (Artano): Engineered 4 core microservices (Cardano transaction provider, KYC, NFT minting, and purchase tracking) using SpringBoot and Kotlin.",
+            "Rapid RESTful API deployment: Delivered the initial API suite for Artano within 3 months to enable high-speed frontend integration, running two-week sprints for feature testing and integration.",
+            "Revenue optimization: Implemented a 'sniping' feature for NFT bidding that boosted bidding placement by 30% in 43% of art sales.",
+            "Asynchronous UX strategy: Co-engineered a Socket-based notification system (SpringBoot/Kotlin) for real-time Cardano transaction updates; a closed study of 10 customers showed a 60% increase in users moving to the next art sale instead of idling on loading screens.",
+            "Privacy-focused Form Builder: Built a form configuration interface and responsive previewer (mobile/tablet/desktop) in ReactJS, featuring field-level encryption and a privacy switch for granular data-visibility control.",
+            "UI design & prototyping: Used Figma to redesign the form builder, adding a form-managing directory, input validators, pageable mobile views, and customizable form branding."
+        ]
+    },
+    {
+        "company": "Sireto Technology",
+        "duration": "Nov 2019 - Jan 2020",
+        "position": "Software Developer Intern",
+        "impact": "(full-time, 3 months)",
+        "highlights": [
+            "Static code analysis: Audited an existing Java/SpringBoot project over 8 weeks and documented vulnerabilities via GitHub Issues, covering exception handling, memory management, and correctness of database queries and session authentication.",
+            "Password Manager: Built a JavaScript password wallet browser extension with rule-based URL pattern matching and an automated hint generator for credential autofilling."
+        ]
+    }
+]

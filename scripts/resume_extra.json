@@ -1,0 +1,40 @@
+{
+  "publication_summaries": {
+    "From Policy to Practice: An Investigation of the Apple App Store Account Deletion Requirements": "Audited 50 iOS apps over 8 weeks and interviewed 14 developers to evaluate compliance with Apple's 2022 account-deletion policy; found persistent dark patterns (confirm-shaming, obstructive discovery, hidden information) 3 years into enforcement.",
+    "Leveraging GPT-4o to Evaluate the Usability and Accessibility of Flutter App Interfaces": "Built FUEL, a GPT-4o-powered tool that reviews Flutter source code for usability and accessibility issues and generates actionable code fixes; validated with 15 developers reviewing real app screens.",
+    "Automatic Summarization of Mobile Application Reviews using Chain of Density Prompting": "Adapted Chain-of-Density prompting to summarize 37,000+ app reviews into fixed-length, mobile-readable summaries; achieved 81% entity recall (vs. 60-64% baselines), validated in a 48-participant readability study.",
+    "No Country for Indie Developers: A Study of Google Play's Closed Testing Requirements for New Personal Developer Accounts": "Mixed-method study (897 Reddit comments + developer survey) on Google Play's closed-testing requirement; found indie developers turning to paid tester marketplaces and reporting the policy favors well-resourced developers.",
+    "Generating Rate Features for Mobile Applications": "Built an unsupervised LLM pipeline that extracts concise 'Rate Features' from 167,000 app reviews; top-3 features recalled 95-100% of user goals. We proposed Rate features as a way to nudge users to leave informative reviews and to help users select the best app that fit their needs."
+  },
+  "technical_skills": [
+    { "title": "Languages", "values": "Python, Java, Kotlin, JavaScript (ES6+), SQL, Dart" },
+    { "title": "AI & Research", "values": "NLP (NLTK), Prompt Engineering and Evaluation (Chain of Density, Chain of Thought), Agentic Reasoning, Static Code Analysis, LangChain, Qualitative Analysis, Statistical Analysis (ANOVA, Regression, Normality and Equal Variance tests, Non-parametric tests)" },
+    { "title": "Backend & Blockchain", "values": "SpringBoot, Microservice architecture, Cardano Blockchain, RESTful API design, Node.js" },
+    { "title": "Frontend & Mobile", "values": "ReactJS, Next.js, Flutter (SDK), Chrome Extension development (JS), HTML5/CSS3" },
+    { "title": "Cloud & Tools", "values": "Firebase (Auth, Functions), Git/GitHub (advanced workflows), Figma (UI/UX), Docker, AWS (S3, Lambda, ECS)" },
+    { "title": "Databases & Search", "values": "PostgreSQL, MongoDB, Elasticsearch, HBase, Firebase (Firestore), Vector embedding and search for RAG" }
+  ],
+  "teaching": [
+    {
+      "position": "Graduate Teaching Assistant",
+      "duration": "2022 - present",
+      "highlights": [
+        "Technical mentorship: Conducted a 3-hour Git and GitHub workshop for 48 senior-year CS students, covering merge conflict resolution, repository management, and progress tracking through GitHub projects and issues.",
+        "Evaluation and rubric design: Assessed senior-year capstone deliverables (market analysis, system design specs, unit/integration test reports) with quantifiable rubrics to objectively measure individual vs. group contributions.",
+        "Curriculum support: Assisted in grading senior-year CS exams for Software Systems Design and Programming Languages, focusing on architectural patterns and language structures."
+      ]
+    },
+    {
+      "position": "Programming Lab Assistant",
+      "duration": "Fall 2023",
+      "highlights": [
+        "Java instruction: Supervised 2 weekly lab sessions (1.5 hours each) for 32 first-year undergraduate students in the \"Introduction to Java\" course.",
+        "Code debugging: Provided hands-on assistance debugging logic errors, implementing OOP principles, and maintaining coding standards (variable naming, exception handling, readable comments)."
+      ]
+    }
+  ],
+  "professional_services": [
+    { "role": "Poster Reviewer", "venues": ["Interaction Design and Children (IDC) 2026", "The ACM Conference on Intelligent User Interfaces (IUI) 2026"] },
+    { "role": "Full Paper Reviewer", "venues": ["The European Conference on Information Systems (ECIS) 2026", "The ACM CHI Conference on Human Factors in Computing Systems 2026", "The Annual Pacific Asia Conference on Information Systems (PACIS) 2026"] }
+  ]
+}
