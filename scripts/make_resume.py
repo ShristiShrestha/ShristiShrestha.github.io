@@ -28,6 +28,15 @@ def clean(text):
     return (text or "").replace("''", "&quot;").replace(chr(8220), "&quot;").replace(chr(8221), "&quot;")
 
 
+def display_url(url):
+    """Strip the scheme/www/trailing slash so the URL itself is readable on a printed
+    page, not just clickable in a PDF viewer."""
+    u = (url or "").replace("https://", "").replace("http://", "")
+    if u.startswith("www."):
+        u = u[4:]
+    return u.rstrip("/")
+
+
 publications = load_data("publications.json")
 education = load_data("education.json")
 teaching = load_data("teaching.json")
@@ -103,11 +112,14 @@ story.append(Paragraph(
     "PhD Candidate, Computer Science and Engineering, Louisiana State University",
     title_style,
 ))
+linkedin_url = contact_by_alt.get("Linkedin", "")
+github_url = contact_by_alt.get("GitHub", "")
+scholar_url = contact_by_alt.get("Google Scholar", "")
 contact_line = (
     "Baton Rouge, LA &nbsp;|&nbsp; sshre35@lsu.edu &nbsp;|&nbsp; "
-    f'<link href="{contact_by_alt.get("Linkedin", "")}">LinkedIn</link> &nbsp;|&nbsp; '
-    f'<link href="{contact_by_alt.get("GitHub", "")}">GitHub</link> &nbsp;|&nbsp; '
-    f'<link href="{contact_by_alt.get("Google Scholar", "")}">Google Scholar</link>'
+    f'<link href="{linkedin_url}">{display_url(linkedin_url)}</link> &nbsp;|&nbsp; '
+    f'<link href="{github_url}">{display_url(github_url)}</link> &nbsp;|&nbsp; '
+    f'<link href="{scholar_url}">{display_url(scholar_url)}</link>'
 )
 story.append(Paragraph(contact_line, contact_style))
 story.append(HRFlowable(width="100%", thickness=1, color="#999999", spaceAfter=5))
@@ -132,6 +144,7 @@ for s in skills:
 story.append(Paragraph("PUBLICATIONS", section_style))
 for p in publications:
     authors = "".join(p.get("authors", [])).strip().rstrip(",")
+    authors = authors.replace("S. Shrestha", "<b>S. Shrestha</b>")
     venue = (p.get("venue") or "").strip()
     venue_bold = (p.get("venue_bold") or "").strip()
     venue_full = " ".join([v for v in [venue, venue_bold] if v])
